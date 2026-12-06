@@ -21,15 +21,17 @@ cover:
 Our systematic review of how far AI in education gets from prediction to pedagogical action is now published in *Education Sciences*.
 It is joint work with Bilal Al-Ahmad, Norita Ahmad, Chuanren Liu, and Mehmet Aydeniz.
 
-## About the paper
+## Abstract
 
-Educational AI is usually judged by how accurately it predicts, for example whether a student will fail a course or drop out.
-An accurate prediction does not show that anyone acted on it, or that learners were better off because of it.
-We mapped 83 papers published between 2016 and 2025: 71 primary empirical studies and 12 syntheses.
-We coded each primary study on a six-level actionability scale that runs from description to the evaluation of an educational outcome.
-Of the 71 studies, 43 (60.6%) stopped at prediction, 14 (19.7%) offered recommendations that were not put into operational use, and 14 (19.7%) reached operational use or adoption.
-Only seven (9.9%) evaluated an educational or behavioural outcome.
-The gap between prediction and action is persistent, so we argue that educational AI should be evaluated by tracing the whole chain: from the model output, to the person who receives it, to their response, its implementation, and the outcome for learners.
+Applications of artificial intelligence (AI) in education are often evaluated by how accurately they predict learners’ performance, risk of failure, or knowledge levels, or the difficulty of a question item.
+However, high accuracy at any given task does not always mean high actionability: accuracy alone cannot show whether an output will reach a learner or educator, inform a decision, or improve an outcome.
+We therefore reviewed studies of predictive and adaptive AI applications in education published from 2016 to 2025 to determine how far these systems progress toward pedagogical action.
+Our search and screening yielded 83 eligible papers: 71 primary empirical reports and 12 secondary syntheses.
+We coded the primary reports with a six-level pedagogical actionability framework, grounded in the literature on formative assessment and closed-loop analytics, that distinguishes description (A0), prediction (A1), recommendation (A2), human decision support (A3), closed-loop adaptation (A4), and educational outcome evaluation (A5).
+Of the 71 primary reports, 43 (60.6%) stopped at prediction, and 14 (19.7%) produced recommendations but fell short of operational use.
+Only 14 reports (19.7%) reached operational use or adoption, and of these, seven (9.9%) evaluated an educational or behavioural outcome.
+These results indicate a persistent prediction-to-action gap.
+We argue that educational AI should be designed and evaluated by tracing the chain from model output to the responsible actor, the pedagogical response, its implementation, and the resulting educational outcome.
 
 ## Links
 
