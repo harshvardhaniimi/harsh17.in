@@ -32,7 +32,7 @@ It used to be two separate Hugo sites — a blog and a personal page — merged 
 **No blogdown.** No `.Rmd` files. No R dependency. Plain Hugo, plain Markdown. This was a deliberate escape from blogdown breaking every other month.
 
 **Node.js is pinned to 24.22.1 LTS** in `.nvmrc` and `netlify.toml` for the October 21, 2026 security fixes.
-Use `nvm install && nvm use`, then `node scripts/prepare-fonts.mjs && hugo --gc` for a local build.
+Use `nvm install && nvm use`, then `hugo --gc` for a local build.
 Search runs entirely in the browser using full-text and fuzzy matching against Hugo's generated index.
 It requires no API key or serverless function.
 

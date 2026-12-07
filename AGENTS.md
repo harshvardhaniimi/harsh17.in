@@ -1,7 +1,7 @@
 # harsh17.in — agent notes
 
 Hugo + PaperMod, deployed by Netlify from GitHub (`harshvardhaniimi/harsh17.in`).
-Local build: `node scripts/prepare-fonts.mjs && hugo --gc`.
+Local build: `hugo --gc`.
 For post scaffolding conventions, use the `hugo-post` skill; this file documents the site machinery added in the July 2026 optimization pass.
 
 ## Things that are automatic (do not redo them by hand)
@@ -24,11 +24,10 @@ Check suspicious files with `file <img>`.
 
 ## Fonts
 
-- All site text uses ABC Areal, including headings, navigation, and form controls. Writing article bodies remain 18px. Tiro remains the fallback for Devanagari and other glyphs missing from Areal; code keeps Fira Code.
-- Areal uses unmodified, versioned local files in `static/fonts/`, verified by `scripts/prepare-fonts.mjs` with pinned SHA-256 hashes. The owner accepted the free-font license on October 3, 2026. Do not commit the font binary to the public repository. If a local file is missing or invalid, the script first retrieves the pinned version already hosted on `https://harsh17.in/fonts/`, then tries Dinamo's CDN as a fallback. A vendor outage or update therefore does not block builds while the existing site assets are available. For fully offline builds, restore the owner's private backup files into `static/fonts/`; verified local copies require no network access. Run the preparation script before a local Hugo build. For a deliberate font update, verify the vendor file and rename the versioned filename before changing the pinned hash and CSS.
-- Tiro is self-hosted in `static/fonts/` as Google's own unicode-range subsets (latin ≈20KB, latin-ext, devanagari ≈64KB; regular + italic). Devanagari glyphs pull the devanagari file automatically.
-- To update: fetch `https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&display=swap` with a Chrome UA, download the woff2 URLs, replace the files, and keep the `unicode-range` values in `assets/css/extended/custom.css` in sync.
-- Areal is preloaded site-wide in `layouts/partials/extend_head.html`; Tiro subsets load only when needed.
+- All site text uses Source Serif 4 (Latin) with Martel for Devanagari, on a pure white page with black ink in light mode (chosen by the owner on December 8, 2026, replacing ABC Areal and the cream background). Body text is 18px on desktop. Code keeps Fira Code.
+- Both are open-source (SIL OFL) and self-hosted in `static/fonts/` as Google's own unicode-range subsets: Source Serif 4 variable (weight 400-700 plus optical size; roman and italic; latin and latin-ext) and Martel devanagari at 400, 600, and 700. Martel has no italic, so italic Hindi is slanted by the browser.
+- To update: fetch `https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Martel:wght@400;600;700&display=swap` with a Chrome UA, download the woff2 URLs for those subsets, replace the files, and keep the `unicode-range` values in `assets/css/extended/custom.css` in sync.
+- Source Serif 4 roman (latin) is preloaded site-wide in `layouts/partials/extend_head.html`; the other subsets load only when needed.
 - `.fonts/TiroDevanagariHindi-Regular.ttf` (repo root, not deployed) exists for OG-image generation.
 
 ## OG images

@@ -1,5 +1,5 @@
 [build]
-command = 'node scripts/prepare-fonts.mjs && hugo --gc'
+command = 'hugo --gc'
 publish = 'public'
 
 [build.environment]
@@ -10,10 +10,10 @@ NODE_VERSION = '24.22.1'
 HUGO_ENV = 'production'
 
 [context.deploy-preview]
-command = 'node scripts/prepare-fonts.mjs && hugo -F -b $DEPLOY_PRIME_URL --gc'
+command = 'hugo -F -b $DEPLOY_PRIME_URL --gc'
 
 [context.branch-deploy]
-command = 'node scripts/prepare-fonts.mjs && hugo -F -b $DEPLOY_PRIME_URL --gc'
+command = 'hugo -F -b $DEPLOY_PRIME_URL --gc'
 
 # Long-lived caching: CSS/JS under /assets/ are content-fingerprinted, and the
 # font files are versioned by filename, so both are safe to cache immutably.
