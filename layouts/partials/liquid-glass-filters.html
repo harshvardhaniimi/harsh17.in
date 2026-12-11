@@ -1,0 +1,18 @@
+{{- /* Liquid glass, layer 2: SVG refraction filter.
+       Used by assets/css/extended/liquid-glass.css only when <html> has the
+       `lg-refract` class, which extend_head.html sets for Chromium browsers
+       (the only engine that applies backdrop-filter: url(#…)). Safari and
+       Firefox never reference this filter and keep the plain blur glass.
+       The displacement map is embedded as a data URI at build time, so the
+       filter needs no extra request and cannot render before its map. */ -}}
+{{- $pill := resources.Get "img/liquid-glass/map-pill.svg" }}
+<svg width="0" height="0" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden">
+  <filter id="lg-refract-pill" x="0" y="0" width="100%" height="100%"
+          color-interpolation-filters="sRGB">
+    <feImage href="data:image/svg+xml;base64,{{ $pill.Content | base64Encode }}"
+             x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="28"
+                       xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>

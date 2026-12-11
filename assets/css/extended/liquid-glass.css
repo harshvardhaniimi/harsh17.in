@@ -1,0 +1,176 @@
+/* ===== Liquid glass =====
+   Two layers. Delete this file (and the liquid-glass partial) to remove it.
+
+   Layer 1, every modern browser: frosted glass from backdrop-filter, a
+   translucent tint, a bright top edge and a faint rim.
+   Layer 2, Chromium only: html.lg-refract (set in extend_head.html) adds the
+   SVG displacement filter from partials/liquid-glass-filters.html to the
+   floating controls, so what passes under their rim bends like light through
+   a lens. The header does not get it: on a text page, refraction makes the
+   words behind the bar readable enough to fight the menu, so the bar stays
+   frosted (heavy blur) in every browser.
+
+   Glass is kept on controls (header, nav, buttons, search box). Reading
+   text always sits on the solid page colour. */
+
+:root {
+  --glass-tint: rgba(255, 255, 255, 0.72);
+  --glass-tint-strong: rgba(255, 255, 255, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --glass-rim: rgba(0, 0, 0, 0.09);
+  --glass-press: rgba(0, 0, 0, 0.045);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --glass-blur: blur(20px) saturate(180%);
+  /* Thinner tint for the refraction layer, so the bent light shows. */
+  --glass-tint-clear: rgba(255, 255, 255, 0.3);
+}
+
+:root[data-theme="dark"],
+.dark {
+  --glass-tint: rgba(26, 26, 46, 0.68);
+  --glass-tint-strong: rgba(26, 26, 46, 0.75);
+  --glass-edge: rgba(255, 255, 255, 0.16);
+  --glass-rim: rgba(255, 255, 255, 0.10);
+  --glass-press: rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --glass-tint-clear: rgba(26, 26, 46, 0.3);
+}
+
+/* ---- Header: a glass bar that the page scrolls under (wide screens) ---- */
+.header {
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 -1px 0 var(--glass-rim), 0 1px 0 var(--glass-edge);
+}
+
+@media (min-width: 641px) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* Keep headings that are jumped to (#anchors) clear of the sticky bar. */
+  html {
+    scroll-padding-top: calc(var(--header-height) + 16px);
+  }
+}
+
+/* ---- Active menu item: a raised glass pill inside the bar ---- */
+/* No backdrop-filter here: it sits inside the header, which is already the
+   backdrop root, so a second blur would add nothing. */
+#menu .active {
+  background: var(--glass-press);
+  border-radius: 999px;
+  padding: 4px 12px;
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-rim),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 640px) {
+  #menu .active {
+    padding: 4px;
+  }
+}
+
+/* ---- Theme toggle: a small glass disc ---- */
+button#theme-toggle {
+  border-radius: 999px;
+  padding: 0 6px;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+button#theme-toggle:hover {
+  background: var(--glass-press);
+  box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px var(--glass-rim);
+}
+
+/* ---- Back-to-top button: floating glass bead ---- */
+.top-link {
+  width: 46px;
+  height: 46px;
+  padding: 13px;
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-rim);
+  transition: visibility 0.5s, opacity 0.8s linear, transform 0.2s ease;
+}
+
+.top-link:hover {
+  transform: scale(1.06);
+}
+
+/* ---- Search box (/search/) ---- */
+#searchbox input {
+  background: var(--glass-tint-strong);
+  border: 1px solid var(--glass-rim);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+#searchbox input:focus {
+  border-color: var(--link-color);
+}
+
+/* ---- Homepage "random post" button: glass pill ---- */
+.random-post {
+  border-radius: 999px;
+  background: var(--glass-press);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- "Leave a ☕" button: glass pill that fills with colour on hover ---- */
+.coffee-jar__btn {
+  border-radius: 999px;
+  background: var(--glass-press);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- Reusable class for content: <div class="glass">…</div> ---- */
+.glass {
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-rim);
+}
+
+/* ---- Layer 2: refraction (Chromium; class set in extend_head.html) ----
+   Thinner tint and almost no blur, so the bending at the rim stays visible. */
+html.lg-refract .top-link,
+html.lg-refract .glass {
+  background: var(--glass-tint-clear);
+  backdrop-filter: url(#lg-refract-pill) blur(1px) saturate(180%);
+}
+
+/* ---- Fallbacks ---- */
+/* No backdrop-filter at all: use a near-solid bar so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header,
+  .top-link,
+  .glass {
+    background: var(--theme);
+  }
+}
+
+/* Readers who ask the OS for less transparency get solid surfaces. */
+@media (prefers-reduced-transparency: reduce) {
+  .header,
+  .top-link,
+  .glass {
+    background: var(--theme);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
