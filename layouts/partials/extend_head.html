@@ -1,6 +1,19 @@
 <!-- Preload the Latin text font across the site; Devanagari loads on demand. -->
 <link rel="preload" href="/fonts/SourceSerif4-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
 
+{{- /* Liquid glass: switch on the SVG refraction layer only where it works.
+       Chromium is the one engine that applies backdrop-filter: url(#…);
+       everyone else keeps the CSS blur glass. Runs in <head> so the class is
+       set before first paint. Skipped for reduced transparency. */}}
+<script>
+(function () {
+  var b = navigator.userAgentData && navigator.userAgentData.brands;
+  var chromium = !!(b && b.some(function (x) { return /Chromium/.test(x.brand); }));
+  var mq = window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)');
+  if (chromium && !(mq && mq.matches)) document.documentElement.classList.add('lg-refract');
+})();
+</script>
+
 {{- /* playhtml presence features for this page. Decided here, not in the
        footer, because the footer is partialCached per Kind. The script in
        partials/playhtml.html reads this tag. Opt a page out with

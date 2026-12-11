@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <!-- Displacement map for small round glass (buttons, pills).
+       Red = horizontal shift, green = vertical shift, 128 = no shift.
+       The edges ramp away from neutral; the blurred grey core keeps the
+       middle of the button undistorted, so only the rim bends light. -->
+  <defs>
+    <linearGradient id="x" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="rgb(255,0,0)"/>
+      <stop offset="1" stop-color="rgb(0,0,0)"/>
+    </linearGradient>
+    <linearGradient id="y" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="rgb(0,255,0)"/>
+      <stop offset="1" stop-color="rgb(0,0,0)"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="100" height="100" fill="url(#x)"/>
+  <rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/>
+  <rect x="18" y="18" width="64" height="64" rx="32" fill="rgb(128,128,128)" filter="url(#soft)"/>
+</svg>
